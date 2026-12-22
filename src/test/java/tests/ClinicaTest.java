@@ -32,8 +32,11 @@ public class ClinicaTest {
     }
 
     @AfterMethod(alwaysRun = true)
-    public void cerrar() {
-        if (driver != null) driver.quit();
+    public void cerrar(org.testng.ITestResult r) {
+        if (driver != null) {
+            Capturas.guardar(driver, r);
+            driver.quit();
+        }
     }
 
     @DataProvider
