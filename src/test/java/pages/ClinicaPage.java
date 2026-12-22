@@ -21,6 +21,7 @@ public class ClinicaPage {
         WebElement e = driver.findElement(By.id(id));
         e.clear();
         e.sendKeys(texto);
+        pausa();
     }
 
     public String login(String usuario, String clave) {
@@ -35,7 +36,11 @@ public class ClinicaPage {
         new Select(driver.findElement(By.id("especialidad"))).selectByVisibleText(especialidad);
         escribir("fecha", fecha);
         driver.findElement(By.id("btnReservar")).click();
-        return mensaje();
+        String texto = mensaje();
+        pausa();
+        pausa();
+        pausa();
+        return texto;
     }
 
     private String mensaje() {
@@ -43,5 +48,12 @@ public class ClinicaPage {
             String t = d.findElement(By.id("msg")).getText();
             return t.isEmpty() ? null : t;
         });
+    }
+    private void pausa() {
+        try {
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 }
