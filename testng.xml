@@ -1,0 +1,7 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite Clinica">
+  <listeners><listener class-name="tests.Capturas"/></listeners>
+  <test name="Funcionales"><classes><class name="tests.ClinicaTest"/></classes></test>
+  <test name="Elementos, esperas y excepciones"><classes><class name="tests.AvanzadoTest"/></classes></test>
+  <test name="Base de datos"><classes><class name="tests.BaseDatosTest"/></classes></test>
+</suite>

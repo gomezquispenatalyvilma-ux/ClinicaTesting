@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Clínica San Román</title>
+<style>
+body{font-family:Verdana,sans-serif;max-width:680px;margin:32px auto;padding:0 16px;color:#123;background:#f3f9f9}
+h1{color:#0b6e6e;border-bottom:6px solid #0b6e6e}
+input,select,button{padding:8px;margin:4px 0}
+button{background:#0b6e6e;color:#fff;border:0;cursor:pointer}
+td,th{border-bottom:1px solid #9cc;padding:6px;text-align:left}
+#tooltip{display:none}#ayuda:hover+#tooltip{display:inline}
+</style></head><body>
+<h1>Clínica San Román</h1>
+<div id="login">
+  <input id="usuario" placeholder="Usuario"> <input id="clave" type="password" placeholder="Clave">
+  <button id="btnLogin">Ingresar</button>
+</div>
+<p id="msg"></p>
+<div id="panel" hidden>
+  <input id="paciente" name="paciente" placeholder="Paciente">
+  <select id="especialidad"><option>Medicina</option><option>Odontologia</option><option>Pediatria</option></select>
+  <input id="fecha" placeholder="AAAA-MM-DD">
+  <p><label><input type="checkbox" id="primeraVez"> Primera vez</label>
+  <label><input type="radio" name="turno" value="manana" checked> Mañana</label>
+  <label><input type="radio" name="turno" value="tarde"> Tarde</label>
+  <span id="ayuda">(?)</span><span id="tooltip">Formato de fecha: año-mes-día</span></p>
+  <button id="btnReservar">Reservar cita</button>
+  <table><thead><tr><th>Paciente</th><th>Especialidad</th><th>Fecha</th><th></th></tr></thead><tbody id="tabla"></tbody></table>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+async function enviar(url, metodo, datos) {
+  $('msg').textContent = '';
+  const r = await fetch(url, {method: metodo, body: datos && JSON.stringify(datos)});
+  return {ok: r.ok, texto: (await r.json()).mensaje};
+}
+async function listar() {
+  const citas = await (await fetch('/api/citas')).json();
+  $('tabla').replaceChildren(...citas.map(c => {
+    const fila = document.createElement('tr');
+    [c.paciente, c.especialidad, c.fecha].forEach(v => fila.insertCell().textContent = v);
+    const b = document.createElement('button');
+    b.textContent = 'Eliminar';
+    b.onclick = async () => {
+      if (!confirm('¿Eliminar la cita?')) return;
+      const r = await enviar('/api/citas/' + c.id, 'DELETE');
+      await listar();
+      $('msg').textContent = r.texto;
+    };
+    fila.insertCell().append(b);
+    return fila;
+  }));
+}
+$('btnLogin').onclick = async () => {
+  const r = await enviar('/api/login', 'POST', {usuario: $('usuario').value, clave: $('clave').value});
+  if (r.ok) { $('login').hidden = true; $('panel').hidden = false; await listar(); }
+  $('msg').textContent = r.texto;
+};
+$('btnReservar').onclick = async () => {
+  const r = await enviar('/api/citas', 'POST', {paciente: $('paciente').value, especialidad: $('especialidad').value, fecha: $('fecha').value});
+  await listar();
+  $('msg').textContent = r.texto;
+};
+$('fecha').onkeydown = e => { if (e.key === 'Enter') $('btnReservar').click(); };
+</script></body></html>

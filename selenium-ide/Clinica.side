@@ -1,0 +1,155 @@
+{
+ "id": "p1",
+ "version": "2.0",
+ "name": "Clinica",
+ "url": "http://localhost:8090",
+ "tests": [
+  {
+   "id": "t1",
+   "name": "Login",
+   "commands": [
+    {
+     "id": "c1",
+     "command": "open",
+     "target": "/",
+     "value": ""
+    },
+    {
+     "id": "c2",
+     "command": "type",
+     "target": "id=usuario",
+     "value": "admin"
+    },
+    {
+     "id": "c3",
+     "command": "type",
+     "target": "id=clave",
+     "value": "1234"
+    },
+    {
+     "id": "c4",
+     "command": "click",
+     "target": "id=btnLogin",
+     "value": ""
+    },
+    {
+     "id": "c5",
+     "command": "waitForText",
+     "target": "id=msg",
+     "value": "Bienvenido"
+    }
+   ]
+  },
+  {
+   "id": "t2",
+   "name": "Login incorrecto",
+   "commands": [
+    {
+     "id": "c11",
+     "command": "open",
+     "target": "/",
+     "value": ""
+    },
+    {
+     "id": "c12",
+     "command": "type",
+     "target": "id=usuario",
+     "value": "admin"
+    },
+    {
+     "id": "c13",
+     "command": "type",
+     "target": "id=clave",
+     "value": "0000"
+    },
+    {
+     "id": "c14",
+     "command": "click",
+     "target": "id=btnLogin",
+     "value": ""
+    },
+    {
+     "id": "c15",
+     "command": "waitForText",
+     "target": "id=msg",
+     "value": "Credenciales incorrectas"
+    }
+   ]
+  },
+  {
+   "id": "t3",
+   "name": "Nombre invalido",
+   "commands": [
+    {
+     "id": "c21",
+     "command": "open",
+     "target": "/",
+     "value": ""
+    },
+    {
+     "id": "c22",
+     "command": "type",
+     "target": "id=usuario",
+     "value": "admin"
+    },
+    {
+     "id": "c23",
+     "command": "type",
+     "target": "id=clave",
+     "value": "1234"
+    },
+    {
+     "id": "c24",
+     "command": "click",
+     "target": "id=btnLogin",
+     "value": ""
+    },
+    {
+     "id": "c25",
+     "command": "waitForText",
+     "target": "id=msg",
+     "value": "Bienvenido"
+    },
+    {
+     "id": "c31",
+     "command": "type",
+     "target": "id=paciente",
+     "value": "An"
+    },
+    {
+     "id": "c32",
+     "command": "type",
+     "target": "id=fecha",
+     "value": "2030-01-01"
+    },
+    {
+     "id": "c33",
+     "command": "click",
+     "target": "id=btnReservar",
+     "value": ""
+    },
+    {
+     "id": "c34",
+     "command": "waitForText",
+     "target": "id=msg",
+     "value": "Nombre de paciente invalido"
+    }
+   ]
+  }
+ ],
+ "suites": [
+  {
+   "id": "s1",
+   "name": "Regresion",
+   "tests": [
+    "t1",
+    "t2",
+    "t3"
+   ]
+  }
+ ],
+ "urls": [
+  "http://localhost:8090/"
+ ],
+ "plugins": []
+}

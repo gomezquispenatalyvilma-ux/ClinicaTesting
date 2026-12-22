@@ -1,0 +1,6 @@
+target/
+.idea/
+newman/
+capturas/
+test-output/
+*.iml

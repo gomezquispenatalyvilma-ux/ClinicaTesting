@@ -1,0 +1,134 @@
+{
+ "info": {
+  "name": "API Clinica",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "item": [
+  {
+   "name": "Login correcto",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8090/api/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"usuario\": \"admin\", \"clave\": \"1234\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('Codigo 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Login incorrecto",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8090/api/login",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"usuario\": \"admin\", \"clave\": \"x\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('Codigo 401', () => pm.response.to.have.status(401));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Crear cita",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8090/api/citas",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"paciente\": \"Rosa Condori\", \"especialidad\": \"Pediatria\", \"fecha\": \"2030-05-10\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('Codigo 201', () => pm.response.to.have.status(201));",
+       "pm.collectionVariables.set('id', pm.response.json().id);"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Cita duplicada",
+   "request": {
+    "method": "POST",
+    "url": "http://localhost:8090/api/citas",
+    "body": {
+     "mode": "raw",
+     "raw": "{\"paciente\": \"Rosa Condori\", \"especialidad\": \"Pediatria\", \"fecha\": \"2030-05-10\"}"
+    }
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('Codigo 409', () => pm.response.to.have.status(409));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Listar citas",
+   "request": {
+    "method": "GET",
+    "url": "http://localhost:8090/api/citas"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('Codigo 200', () => pm.response.to.have.status(200));",
+       "pm.test('Es lista', () => pm.expect(pm.response.json()).to.be.an('array'));"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "name": "Eliminar cita",
+   "request": {
+    "method": "DELETE",
+    "url": "http://localhost:8090/api/citas/{{id}}"
+   },
+   "event": [
+    {
+     "listen": "test",
+     "script": {
+      "type": "text/javascript",
+      "exec": [
+       "pm.test('Codigo 200', () => pm.response.to.have.status(200));"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
