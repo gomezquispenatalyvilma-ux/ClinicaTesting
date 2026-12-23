@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Clinica - Humo">
+  <test name="Pruebas de humo">
+    <classes><class name="tests.ClinicaTest">
+      <methods><include name="login"/><include name="horarioOcupado"/></methods>
+    </class></classes>
+  </test>
+</suite>
