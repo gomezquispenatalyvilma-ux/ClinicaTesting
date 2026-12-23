@@ -25,7 +25,7 @@ public class AvanzadoTest {
         BaseDatos.ejecutar("INSERT INTO citas(paciente,especialidad,fecha) VALUES(?,?,?)",
                 "Rosa Condori", "Pediatria", "2030-05-10");
         driver = new ChromeDriver();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(1));
+
         ClinicaPage login = new ClinicaPage(driver);
         login.abrir();
         login.login("admin", "1234");
